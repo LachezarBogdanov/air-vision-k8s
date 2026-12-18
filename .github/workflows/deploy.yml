@@ -27,13 +27,13 @@ jobs:
 
       - name: Deploy Kubernetes resources
         run: |
-          kubectl apply -f air-vision-configmap.yaml
-          kubectl apply -f imageDeployment.yaml
-          kubectl apply -f backendDeployment.yaml
-          kubectl apply -f airVisionService.yaml
-          kubectl apply -f backendService.yaml
-          kubectl apply -f air-vision-hpa.yaml
-          kubectl apply -f backendHPA.yaml
+          kubectl apply -f kubernetesResources/air-vision-configmap.yaml
+          kubectl apply -f kubernetesResources/imageDeployment.yaml
+          kubectl apply -f kubernetesResources/backendDeployment.yaml
+          kubectl apply -f kubernetesResources/airVisionService.yaml
+          kubectl apply -f kubernetesResources/backendService.yaml
+          kubectl apply -f kubernetesResources/air-vision-hpa.yaml
+          kubectl apply -f kubernetesResources/backendHPA.yaml
 
       - name: Check deployments
         run: |
