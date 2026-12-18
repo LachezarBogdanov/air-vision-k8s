@@ -1,0 +1,25 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: air-vision-frontend
+  namespace: learning
+spec:
+  selector:
+    matchLabels:
+      app: air-vision-frontend
+  template:
+    metadata:
+      labels:
+        app: air-vision-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: ghcr.io/lachezarbogdanov/air-vision-frontend:20261218-174155-120
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi

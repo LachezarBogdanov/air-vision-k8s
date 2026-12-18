@@ -1,0 +1,41 @@
+name: Deploy to Kubernetes
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Configure Kubernetes access
+        env:
+          KUBE_CONFIG: ${{ secrets.KUBE_CONFIG }}
+        run: |
+          mkdir -p "$HOME/.kube"
+          printf '%s' "$KUBE_CONFIG" > "$HOME/.kube/config"
+          chmod 600 "$HOME/.kube/config"
+
+      - name: Deploy Kubernetes resources
+        run: |
+          kubectl apply -f air-vision-configmap.yaml
+          kubectl apply -f imageDeployment.yaml
+          kubectl apply -f backendDeployment.yaml
+          kubectl apply -f airVisionService.yaml
+          kubectl apply -f backendService.yaml
+          kubectl apply -f air-vision-hpa.yaml
+          kubectl apply -f backendHPA.yaml
+
+      - name: Check deployments
+        run: |
+          kubectl rollout status deployment/air-vision-frontend -n learning --timeout=180s
+          kubectl rollout status deployment/air-vision-backend -n learning --timeout=180s
