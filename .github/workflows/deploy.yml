@@ -17,6 +17,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+
       - name: Configure Kubernetes access
         env:
           KUBE_CONFIG: ${{ secrets.KUBE_CONFIG }}
@@ -25,17 +28,9 @@ jobs:
           printf '%s' "$KUBE_CONFIG" > "$HOME/.kube/config"
           chmod 600 "$HOME/.kube/config"
 
-      - name: Deploy Kubernetes resources
+      - name: Deploy with Helm
         run: |
-          kubectl apply -f kubernetesResources/air-vision-configmap.yaml
-          kubectl apply -f kubernetesResources/imageDeployment.yaml
-          kubectl apply -f kubernetesResources/backendDeployment.yaml
-          kubectl apply -f kubernetesResources/airVisionService.yaml
-          kubectl apply -f kubernetesResources/backendService.yaml
-          kubectl apply -f kubernetesResources/air-vision-hpa.yaml
-          kubectl apply -f kubernetesResources/backendHPA.yaml
-
-      - name: Check deployments
-        run: |
-          kubectl rollout status deployment/air-vision-frontend -n learning --timeout=180s
-          kubectl rollout status deployment/air-vision-backend -n learning --timeout=180s
+          helm upgrade --install air-vision ./air-vision \
+            -n learning \
+            --wait \
+            --timeout 5m
