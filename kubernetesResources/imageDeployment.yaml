@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/lachezarbogdanov/air-vision-frontend:20261218-222102-113
+          image: ghcr.io/lachezarbogdanov/air-vision-frontend:20261221-180112-679
           imagePullPolicy: Always
           envFrom:
             - configMapRef:
