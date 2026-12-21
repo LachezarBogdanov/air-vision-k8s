@@ -17,6 +17,9 @@ spec:
         - name: frontend
           image: ghcr.io/lachezarbogdanov/air-vision-frontend:20261218-222102-113
           imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: air-vision-config
           ports:
             - containerPort: 80
           resources:

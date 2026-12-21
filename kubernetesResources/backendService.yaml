@@ -9,5 +9,5 @@ spec:
     app: air-vision-backend
   ports:
     - protocol: TCP
-      port: 4173
+      port: 4180
       targetPort: 4173
