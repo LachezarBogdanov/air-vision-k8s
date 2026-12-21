@@ -1,0 +1,51 @@
+
+frontend:
+
+  image:
+    repository: ghcr.io/lachezarbogdanov/air-vision-frontend
+    tag: "20261221-180112-679"
+    pullPolicy: Always
+
+  service:
+    type: LoadBalancer
+    port: 80
+    targetPort: 80
+
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 50
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+backend:
+
+  image:
+    repository: ghcr.io/lachezarbogdanov/air-vision-backend
+    tag: "20261218-181110-954"
+    pullPolicy: Always
+
+  service:
+    type: ClusterIP
+    port: 4180
+    targetPort: 4173
+
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 50
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+config:
+  APP_NAME: "AirVision"
+  APP_ENV: "production"
+  APP_PORT: "8079"

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: air-vision-backend
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  selector:
+    matchLabels:
+      app: air-vision-backend
+  template:
+    metadata:
+      labels:
+        app: air-vision-backend
+    spec:
+      containers:
+        - name: backend
+          image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
+          imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
+          envFrom:
+            - configMapRef:
+                name: air-vision-config
+          ports:
+            - containerPort: 4173
+          resources:
+            {{- toYaml .Values.backend.resources | nindent 12 }}
