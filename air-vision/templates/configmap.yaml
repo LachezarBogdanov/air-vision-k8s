@@ -6,3 +6,5 @@ data:
   APP_NAME: {{ .Values.config.APP_NAME | quote }}
   APP_ENV: {{ .Values.config.APP_ENV | quote }}
   APP_PORT: {{ .Values.config.APP_PORT | quote }}
+  FLIGHTS_DATA: |
+    {{ .Values.config.FLIGHTS_DATA | nindent 4 }}
