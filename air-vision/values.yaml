@@ -3,7 +3,7 @@ frontend:
 
   image:
     repository: ghcr.io/lachezarbogdanov/air-vision-frontend
-    tag: "20261222-170415-642"
+    tag: "20261222-171423-704"
     pullPolicy: Always
 
   service:
