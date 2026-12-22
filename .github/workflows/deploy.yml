@@ -33,5 +33,6 @@ jobs:
           helm upgrade --install air-vision ./air-vision \
             -n learning \
             --create-namespace \
-            --wait \
+            --force-conflicts \
+            --rollback-on-failure \
             --timeout 5m
