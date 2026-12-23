@@ -58,7 +58,7 @@ config:
         "toFrom": "SOF -> LHR",
         "terminal": "T2",
         "gate": "B4",
-        "time": "17:20",
+        "time": "17:30",
         "status": "On Time"
       },
       "W64302": {
