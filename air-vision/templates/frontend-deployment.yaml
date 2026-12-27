@@ -15,9 +15,6 @@ spec:
         - name: frontend
           image: "{{ .Values.frontend.image.repository }}:{{ .Values.frontend.image.tag }}"
           imagePullPolicy: {{ .Values.frontend.image.pullPolicy }}
-          envFrom:
-            - configMapRef:
-                name: air-vision-config
           ports:
             - containerPort: 80
           resources:
