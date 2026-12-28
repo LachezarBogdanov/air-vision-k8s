@@ -49,5 +49,3 @@ config:
   APP_NAME: "AirVision"
   APP_ENV: "production"
   APP_PORT: "8079"
-
-    
