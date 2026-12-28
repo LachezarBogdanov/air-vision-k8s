@@ -26,7 +26,7 @@ backend:
 
   image:
     repository: ghcr.io/lachezarbogdanov/air-vision-backend
-    tag: "20261228-190952-577"
+    tag: "20261228-192031-943"
     pullPolicy: Always
 
   service:
