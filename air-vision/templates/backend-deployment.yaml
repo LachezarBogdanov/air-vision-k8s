@@ -19,20 +19,8 @@ spec:
           imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
           envFrom:
             - configMapRef:
-                name: air-vision-config
+                name: mysql-config
           env:
-            - name: DB_HOST
-              value: "mysql-service"
-
-            - name: DB_PORT
-              value: "3306"
-
-            - name: DB_NAME
-              value: "air_vision"
-
-            - name: DB_USER
-              value: "root"
-
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:

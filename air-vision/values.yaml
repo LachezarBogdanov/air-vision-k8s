@@ -45,7 +45,8 @@ backend:
       cpu: 100m
       memory: 128Mi
 
-config:
-  APP_NAME: "AirVision"
-  APP_ENV: "production"
-  APP_PORT: "8079"
+mysql:
+  DB_HOST: "mysql-service"
+  DB_PORT: "3306"
+  DB_NAME: "air_vision"
+  DB_USER: "root"
