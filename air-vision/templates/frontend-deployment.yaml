@@ -18,4 +18,6 @@ spec:
           ports:
             - containerPort: 80
           resources:
-            {{- toYaml .Values.frontend.resources | nindent 12 }}
+            requests:
+              cpu: {{ .Values.frontend.cpu }}
+              memory: {{ .Values.frontend.memory }}

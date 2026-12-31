@@ -17,10 +17,8 @@ frontend:
     maxReplicas: 5
     targetCPUUtilizationPercentage: 50
 
-  resources:
-    requests:
-      cpu: 100m
-      memory: 128Mi
+  cpu: 100m
+  memory: 128Mi
 
 backend:
 
